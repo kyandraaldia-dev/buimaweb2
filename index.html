@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AcaraKita</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        height: 100%;
+        background: url('kebersamaan.png') no-repeat center center fixed;
+        background-size: cover;
+        color: #333;
+    }
+
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.35);
+        z-index: -1;
+    }
+
+    .sidebar {
+        width: 220px;
+        background: rgba(45, 52, 54, 0.95);
+        color: white;
+        height: 100vh;
+        padding-top: 30px;
+        position: fixed;
+        box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+    }
+
+    .sidebar a {
+        display: block;
+        color: white;
+        padding: 15px 25px;
+        text-decoration: none;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+    }
+
+    .content {
+        margin-left: 220px;
+        padding: 30px;
+        width: calc(100% - 220px);
+        height: 100vh;
+        box-sizing: border-box;
+        overflow-y: auto;
+    }
+
+    .box {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 25px 30px;
+        margin-bottom: 25px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    }
+
+    .box h2 {
+        margin-top: 0;
+        margin-bottom: 15px;
+        font-size: 1.6rem;
+        color: #2d3436;
+    }
+
+    .box p, .box li {
+        margin: 8px 0;
+        line-height: 1.6;
+        font-size: 1rem;
+        color: #2d3436;
+    }
+
+    .event-category {
+        margin-bottom: 15px;
+    }
+
+    .event-category label {
+        display: block;
+        font-weight: bold;
+        cursor: pointer;
+        padding: 10px 15px;
+        background: rgba(45,52,54,0.1);
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .event-category label:hover {
+        background: rgba(45,52,54,0.2);
+    }
+
+    .event-category input {
+        display: none;
+    }
+
+    .event-list {
+        list-style-type: disc;
+        padding-left: 30px;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .event-category input:checked ~ .event-list {
+        max-height: 500px; /* cukup untuk semua acara */
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>AcaraKita</h2>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#events">Events</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<div class="content">
+    <div class="box" id="dashboard">
+        <h2>Dashboard</h2>
+        <p>Selamat datang di <strong>AcaraKita</strong>! Pantau semua acara terbaru di sini.</p>
+        <p>Gunakan sidebar untuk navigasi cepat ke daftar acara dan kontak kami.</p>
+    </div>
+
+    <div class="box" id="events">
+        <h2>Daftar Acara</h2>
+
+        <div class="event-category">
+            <input type="checkbox" id="workshop">
+            <label for="workshop">Workshop</label>
+            <ul class="event-list">
+                <li>Workshop Coding - 15 April 2026</li>
+                <li>Workshop Desain Grafis - 18 April 2026</li>
+            </ul>
+        </div>
+
+        <div class="event-category">
+            <input type="checkbox" id="seminar">
+            <label for="seminar">Seminar</label>
+            <ul class="event-list">
+                <li>Seminar Motivasi - 20 April 2026</li>
+                <li>Seminar Kewirausahaan - 22 April 2026</li>
+            </ul>
+        </div>
+
+        <div class="event-category">
+            <input type="checkbox" id="festival">
+            <label for="festival">Festival</label>
+            <ul class="event-list">
+                <li>Festival Musik Lokal - 25 April 2026</li>
+                <li>Festival Kuliner - 28 April 2026</li>
+            </ul>
+        </div>
+
+        <div class="event-category">
+            <input type="checkbox" id="lomba">
+            <label for="lomba">Lomba</label>
+            <ul class="event-list">
+                <li>Lomba Fotografi - 30 April 2026</li>
+                <li>Lomba Cerdas Cermat - 2 Mei 2026</li>
+            </ul>
+        </div>
+
+    </div>
+
+    <div class="box" id="contact">
+        <h2>Contact</h2>
+        <p>Email: <a href="mailto:info@acarakita.com">info@acarakita.com</a></p>
+        <p>Phone: <a href="tel:08987817361">08987817361</a></p>
+    </div>
+</div>
+
+</body>
+</html>
